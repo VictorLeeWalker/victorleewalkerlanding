@@ -3,16 +3,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport"
-content="width=device-width, initial-scale=1">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Victor Lee Walker</title>
-
 <style>
-
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 html, body {
   margin: 0;
@@ -58,7 +52,9 @@ main {
   transform: translate(-50%, -50%);
   text-align: center;
   opacity: 0;
+  visibility: hidden;
   transition: opacity 1s;
+  z-index: 10;
 }
 
 #hero {
@@ -83,6 +79,7 @@ h1 {
   text-decoration: none;
   letter-spacing: 0.2em;
   font: 11px Arial, sans-serif;
+  cursor: pointer;
 }
 
 #enter:hover {
@@ -110,36 +107,29 @@ h1 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #center {
-    transition: none;
-  }
+  #center { transition: none; }
 }
-
 </style>
 </head>
-
 <body>
 
 <main>
   <div id="stage">
-
     <div id="center">
       <img id="hero" alt="Victor Lee Walker">
       <h1>VICTOR LEE WALKER</h1>
-      <a id="enter" href="#">ENTER</a>
+      <a id="enter"
+         href="https://www.victorleewalker.com/about"
+         target="_blank"
+         rel="noopener noreferrer">ENTER</a>
     </div>
-
   </div>
 </main>
 
-<button id="skip" disabled>
-Skip animation
-</button>
-
+<button id="skip" disabled>Skip animation</button>
 <div id="status">Loading photographs...</div>
 
 <script>
-
 const stage = document.getElementById("stage");
 const center = document.getElementById("center");
 const hero = document.getElementById("hero");
@@ -147,13 +137,11 @@ const skip = document.getElementById("skip");
 const status = document.getElementById("status");
 
 const photos = [];
-
 let start;
 let done = false;
 let animation;
 
 async function loadPhotos() {
-
   const repository =
     "VictorLeeWalker/victorleewalkerlanding";
 
@@ -176,7 +164,7 @@ async function loadPhotos() {
   );
 
   if (!original.ok) {
-    throw new Error("Original photographs unavailable");
+    throw new Error("Photographs unavailable");
   }
 
   const html = await original.text();
@@ -196,16 +184,12 @@ async function loadPhotos() {
   }
 
   originalPhotos.forEach(function(photo) {
-
     const img = document.createElement("img");
-
     img.className = "orbit";
     img.src = photo.getAttribute("src");
     img.alt = "";
-
     stage.insertBefore(img, center);
     photos.push(img);
-
   });
 
   hero.src = originalHero.getAttribute("src");
@@ -213,11 +197,9 @@ async function loadPhotos() {
   await Promise.all(
     [...photos, hero].map(img => img.decode())
   );
-
 }
 
 function draw(t) {
-
   const progress = Math.min(t / 7000, 1);
 
   const rotation =
@@ -225,7 +207,6 @@ function draw(t) {
     (1 - Math.pow(1 - progress, 3));
 
   photos.forEach(function(photo, i) {
-
     const angle =
       i * Math.PI / 4 -
       Math.PI / 2 +
@@ -242,30 +223,25 @@ function draw(t) {
         0,
         Math.min(1, (t - i * 180) / 900)
       );
-
   });
 
   if (t >= 6500) {
+    center.style.visibility = "visible";
     center.style.opacity = 1;
   }
-
 }
 
 function finish() {
-
   done = true;
   cancelAnimationFrame(animation);
   draw(8000);
   skip.textContent = "Replay animation";
-
 }
 
 function frame(now) {
-
   if (done) return;
 
   const elapsed = now - start;
-
   draw(elapsed);
 
   if (elapsed < 8000) {
@@ -273,44 +249,27 @@ function frame(now) {
   } else {
     finish();
   }
-
 }
 
 function play() {
-
   cancelAnimationFrame(animation);
-
   done = false;
   center.style.opacity = 0;
+  center.style.visibility = "hidden";
   skip.textContent = "Skip animation";
-
   start = performance.now();
-
   animation = requestAnimationFrame(frame);
-
 }
 
 skip.addEventListener("click", function() {
-
   if (done) {
     play();
   } else {
     finish();
   }
-
-});
-
-document.getElementById("enter")
-.addEventListener("click", function(event) {
-
-  if (this.getAttribute("href") === "#") {
-    event.preventDefault();
-  }
-
 });
 
 loadPhotos().then(function() {
-
   status.textContent = "";
   skip.disabled = false;
 
@@ -323,14 +282,11 @@ loadPhotos().then(function() {
   } else {
     play();
   }
-
 }).catch(function() {
-
-  status.textContent =
-    "Unable to load photographs.";
-
+  status.textContent = "Unable to load photographs.";
+  center.style.visibility = "visible";
+  center.style.opacity = 1;
 });
-
 </script>
 
 </body>
