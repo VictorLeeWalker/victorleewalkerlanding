@@ -31,6 +31,7 @@ main {
   position: relative;
   width: min(94vw, 90dvh, 850px);
   aspect-ratio: 1;
+  container-type: inline-size;
 }
 
 .orbit {
@@ -59,7 +60,7 @@ main {
 
 #hero {
   display: block;
-  width: 75%;
+  width: 58%;
   height: auto;
   aspect-ratio: 1;
   object-fit: contain;
@@ -71,19 +72,21 @@ main {
 }
 
 h1 {
-  font-size: clamp(11px, 2.8vmin, 28px);
-  letter-spacing: 0.10em;
-  margin: 8px 0;
+  font-size: clamp(10px, 2.65cqw, 24px);
+  letter-spacing: 0.07em;
+  margin: 4px 0 6px;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
 #enter {
   display: inline-block;
   color: #29251f;
   border: 1px solid #aaa;
-  padding: 6px 18px;
+  padding: 5px 16px;
   text-decoration: none;
   letter-spacing: 0.2em;
-  font: 11px Arial, sans-serif;
+  font: 10px Arial, sans-serif;
   cursor: pointer;
 }
 
@@ -113,21 +116,24 @@ h1 {
 
 @media (max-width: 600px) {
   #hero {
-    width: 75%;
+    width: 52%;
   }
 
   h1 {
-    margin: 5px 0;
+    font-size: 2.65cqw;
+    margin: 3px 0 5px;
   }
 
   #enter {
-    padding: 5px 12px;
-    font-size: 10px;
+    padding: 4px 12px;
+    font-size: 9px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #center { transition: none; }
+  #center {
+    transition: none;
+  }
 }
 </style>
 </head>
@@ -221,7 +227,7 @@ async function loadPhotos() {
     photos.push(img);
   });
 
-  await Promise.all(
+  await Promise.allSettled(
     [...photos, hero].map(img => img.decode())
   );
 }
