@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Victor Lee Walker</title>
+
 <style>
 * { box-sizing: border-box; }
 
@@ -58,11 +58,16 @@ main {
 }
 
 #hero {
-  width: 48%;
+  display: block;
+  width: 75%;
+  height: auto;
   aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 1px solid #aaa;
+  object-fit: contain;
+  margin: 0 auto;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 h1 {
@@ -106,27 +111,54 @@ h1 {
   font-size: 12px;
 }
 
+@media (max-width: 600px) {
+  #hero {
+    width: 75%;
+  }
+
+  h1 {
+    margin: 5px 0;
+  }
+
+  #enter {
+    padding: 5px 12px;
+    font-size: 10px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   #center { transition: none; }
 }
 </style>
 </head>
+
 <body>
 
 <main>
   <div id="stage">
+
     <div id="center">
-      <img id="hero" alt="Victor Lee Walker">
+
+      <img
+        id="hero"
+        src="landing-portrait.png"
+        alt="Stylized black silhouette of Victor Lee Walker"
+      >
+
       <h1>VICTOR LEE WALKER</h1>
+
       <a id="enter"
          href="https://www.victorleewalker.com/about"
          target="_blank"
          rel="noopener noreferrer">ENTER</a>
+
     </div>
+
   </div>
 </main>
 
 <button id="skip" disabled>Skip animation</button>
+
 <div id="status">Loading photographs...</div>
 
 <script>
@@ -176,10 +208,7 @@ async function loadPhotos() {
   const originalPhotos =
     doc.querySelectorAll(".orbit");
 
-  const originalHero =
-    doc.querySelector("#hero");
-
-  if (originalPhotos.length !== 8 || !originalHero) {
+  if (originalPhotos.length !== 8) {
     throw new Error("Photographs not found");
   }
 
@@ -191,8 +220,6 @@ async function loadPhotos() {
     stage.insertBefore(img, center);
     photos.push(img);
   });
-
-  hero.src = originalHero.getAttribute("src");
 
   await Promise.all(
     [...photos, hero].map(img => img.decode())
